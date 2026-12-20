@@ -1,0 +1,210 @@
+.bar {
+  background: #0d0f19;
+  border-bottom: 1px solid #212431;
+  position: relative;
+  z-index: 5;
+}
+.inner,
+.inner nav,
+.inner nav a,
+.brand,
+.inner form {
+  display: flex;
+  align-items: center;
+}
+.inner {
+  width: var(--width);
+  height: 80px;
+  margin: auto;
+  gap: clamp(16px, 2vw, 34px);
+}
+.inner .brand {
+  font-size: 27px;
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -1.35px;
+  margin-right: clamp(8px, 2.2vw, 40px);
+}
+.brand svg {
+  margin-right: 10px;
+}
+.brand span {
+  color: #9563ff;
+}
+.inner nav {
+  gap: clamp(18px, 2.4vw, 44px);
+  height: 100%;
+}
+.inner nav a {
+  font-size: 15px;
+  font-weight: 650;
+  gap: 8px;
+  color: #aeb0c2;
+  height: 100%;
+  position: relative;
+}
+.inner nav svg {
+  width: 18px;
+}
+.inner nav a:hover {
+  color: white;
+}
+.inner nav [aria-current] {
+  color: #a678ff;
+}
+.inner nav [aria-current]:after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  border-radius: 4px;
+  bottom: 0;
+  background: #8954ff;
+  left: 0;
+  right: 0;
+  box-shadow: 0 -4px 15px #8346ff70;
+}
+.inner form {
+  margin-left: auto;
+  position: relative;
+  flex: 1;
+  max-width: 300px;
+  color: #898ca2;
+}
+.inner form > svg {
+  position: absolute;
+  left: 15px;
+}
+.inner input {
+  padding: 0 42px;
+  height: 42px;
+  background: #161925;
+  font-size: 14px;
+  color: white;
+}
+.inner kbd,
+.inner form button {
+  position: absolute;
+  right: 12px;
+}
+.inner kbd {
+  border: 1px solid #373948;
+  border-radius: 5px;
+  padding: 1px 6px;
+  font: 13px/18px inherit;
+}
+.bar .inner > a:last-of-type {
+  min-height: 42px;
+  padding: 0 21px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+.inner .menu {
+  display: none;
+}
+@media (max-width: 1060px) {
+  .inner .brand {
+    margin: 0;
+  }
+  .inner nav {
+    gap: 18px;
+  }
+  .inner nav a {
+    font-size: 14px;
+  }
+  .inner nav svg {
+    display: none;
+  }
+}
+@media (max-width: 890px) {
+  .inner {
+    height: 68px;
+    gap: 14px;
+  }
+  .inner .menu {
+    display: flex;
+  }
+  .inner nav {
+    display: none;
+  }
+  .inner .open {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #111320;
+    padding: 20px var(--pad);
+    height: auto;
+    box-shadow: 0 16px 25px #0005;
+  }
+  .inner nav svg {
+    display: block;
+  }
+  .inner nav [aria-current]:after {
+    display: none;
+  }
+  .inner nav a {
+    padding: 6px 0;
+  }
+}
+@media (max-width: 620px) {
+  .inner {
+    gap: 12px;
+  }
+  .inner .brand {
+    font-size: 22px;
+  }
+  .brand svg {
+    width: 35px;
+    margin-right: 6px;
+  }
+  .inner kbd {
+    display: none;
+  }
+  .inner form {
+    flex: none;
+    width: 30px;
+    justify-content: center;
+  }
+  .inner form > svg {
+    left: 5px;
+    pointer-events: none;
+    color: white;
+    width: 21px;
+    height: 21px;
+  }
+  .inner form input {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .inner form:focus-within {
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    width: auto;
+    max-width: none;
+    z-index: 3;
+  }
+  .inner form:focus-within input {
+    opacity: 1;
+    background: #1c1f2d;
+    padding: 0 38px;
+  }
+  .inner form:focus-within > svg {
+    left: 10px;
+  }
+  .bar .inner > a:last-of-type {
+    min-height: 36px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+  .bar .inner > a:last-of-type svg {
+    display: none;
+  }
+  .inner form:not(:focus-within) button {
+    display: none;
+  }
+}

@@ -1,0 +1,76 @@
+.page > a,
+.summary strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #af8cff;
+}
+.summary {
+  display: grid;
+  grid-template-columns: minmax(180px, 25%) 1fr;
+  align-items: center;
+  gap: 5%;
+  margin-top: 24px;
+}
+.summary img,
+.gallery img,
+.page dialog img {
+  width: 100%;
+  border-radius: 16px;
+  display: block;
+}
+.summary h1 {
+  font-size: clamp(28px, 3vw, 54px);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+.summary strong {
+  color: #ffcf56;
+}
+.page p {
+  margin: 18px 0;
+  white-space: pre-line;
+  line-height: 1.8;
+  color: #c9cbde;
+  max-width: 860px;
+}
+.page h2 {
+  margin: 36px 0 22px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.gallery button:hover {
+  transform: scale(1.02);
+}
+.page dialog {
+  padding: 0;
+}
+.page dialog img {
+  max-height: 80vh;
+  object-fit: contain;
+}
+.page dialog button {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #090a16b0;
+  padding: 7px;
+  border-radius: 50%;
+}
+@media (max-width: 680px) {
+  .summary,
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .summary img {
+    max-height: 320px;
+    object-fit: contain;
+  }
+  .page p {
+    font-size: 14px;
+  }
+}

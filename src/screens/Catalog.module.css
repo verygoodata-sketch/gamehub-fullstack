@@ -1,0 +1,32 @@
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 15px;
+  margin: 24px 0;
+}
+.filters label {
+  display: flex;
+  position: relative;
+  align-items: center;
+}
+.filters svg {
+  position: absolute;
+  left: 16px;
+  color: #9698af;
+}
+.filters input {
+  padding-left: 44px;
+}
+@media (max-width: 760px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .filters label {
+    grid-column: 1/-1;
+  }
+  .filters select {
+    padding: 10px 6px;
+  }
+}

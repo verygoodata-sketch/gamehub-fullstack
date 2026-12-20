@@ -1,0 +1,106 @@
+.card {
+  position: relative;
+  transition: transform 0.25s;
+  min-width: 0;
+}
+.card a {
+  display: block;
+}
+.poster {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #151725;
+}
+.poster:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px #ffffff18;
+  border-radius: inherit;
+  background: linear-gradient(#09081735, transparent 22%);
+}
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+.poster span,
+.card .like {
+  position: absolute;
+  background: #090c18cd;
+  backdrop-filter: blur(10px);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+.poster span {
+  top: 13px;
+  left: 12px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 14px;
+  gap: 5px;
+  font-weight: 800;
+}
+.poster span svg {
+  color: #ffca43;
+}
+.card .like {
+  top: 11px;
+  right: 11px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 1px solid #ffffff20;
+}
+.card .like:hover,
+.card .like[aria-pressed="true"] {
+  color: #ff688d;
+  background: #18101eee;
+}
+.card h3 {
+  margin: 13px 0 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card small {
+  font-size: 14px;
+}
+.card:hover {
+  transform: translateY(-4px);
+}
+.card:hover img {
+  transform: scale(1.045);
+}
+.card:hover h3 {
+  color: #b498ff;
+}
+@media (max-width: 760px) {
+  .poster {
+    border-radius: 12px;
+  }
+  .poster span {
+    top: 8px;
+    left: 8px;
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .card .like {
+    width: 30px;
+    height: 30px;
+    top: 7px;
+    right: 7px;
+  }
+  .like svg {
+    width: 16px;
+  }
+  .card small {
+    font-size: 12px;
+  }
+}
