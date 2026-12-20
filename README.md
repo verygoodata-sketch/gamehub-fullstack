@@ -1,127 +1,237 @@
-# GameHub
+# 🎮 GameHub
 
-Русскоязычный игровой портал: витрина, каталог, поиск, фильтры, скриншоты, мини-обзоры редакции, аккаунт и персональное избранное. Учебный проект для курса по React.
+**GameHub** — русскоязычный игровой портал с каталогом видеоигр, поиском, фильтрацией, страницами игр, пользовательскими аккаунтами и системой избранного.
 
-## Архитектура
+Проект создан с использованием React, TypeScript, FastAPI и PostgreSQL.
 
-В самостоятельном режиме браузер обращается из **Vite + React 19 + TypeScript** к **Python FastAPI**. Сервер проверяет Pydantic-модели, хеширует пароли Argon2, подписывает JWT и ограничивает доступ к данным. Обращения к PostgreSQL выполняет небольшой локальный шлюз **Drizzle ORM** на Node.js, принимающий только именованные операции от FastAPI. Для него не нужен запущенный Next.js. Схема: `Vite :5173 → FastAPI :8000 → Drizzle :3001 → PostgreSQL`.
+## ✨ Возможности
 
-В среде предпросмотра предусмотрен второй способ запуска: Next.js App Router обслуживает ту же SPA, проксирует `/api` в FastAPI и предоставляет тот же шлюз через `/api/internal`. Это требование среды; репозиторий не является полностью свободным от Next.js. Клиентские переходы в обоих режимах выполняет React Router DOM. Оформление — CSS Modules, иконки — Lucide, шрифт — Manrope. Tailwind в интерфейсе не используется.
+- 🎮 Каталог видеоигр с обложками и подробной информацией.
+- 🔎 Поиск игр по названию.
+- 🏷️ Фильтрация и сортировка каталога.
+- 📖 Отдельные страницы игр с описаниями, изображениями и характеристиками.
+- ⭐ Пользовательские оценки и редакционные обзоры.
+- 👤 Регистрация и авторизация пользователей.
+- 🔐 JWT-аутентификация.
+- ❤️ Добавление и удаление игр из избранного.
+- 👤 Личный кабинет пользователя.
+- 📱 Адаптивный интерфейс для компьютеров, планшетов и смартфонов.
 
-## Установка
+## 🛠️ Технологический стек
 
-Требования: Node.js 22.12+, npm, Python 3.11 с pip, PostgreSQL 15+ и существующая пустая БД с правом создания таблиц. Команды для Linux/macOS выполняются в корне проекта. Для установки зависимостей нужен интернет, для просмотра готового каталога — нет. При первой установке `npm install` создаёт `package-lock.json`; добавьте его в Git. На последующих чистых установках используйте `npm ci`.
+### Frontend
+- React 19
+- TypeScript
+- Vite
+- React Router
+- Zustand
+- Axios
+- SCSS
 
-```sh
-npm install
-python3 -m pip install --target .python -r backend/requirements.txt
-cp -n .env.example .env
+### Backend
+- Python 3.13
+- FastAPI
+- Pydantic
+- Uvicorn
+- JWT
+- HTTPX
+
+### Database
+- PostgreSQL
+- Drizzle ORM
+- Node.js
+- TypeScript
+
+## 📁 Структура проекта
+
+```text
+gamehub-fullstack/
+├── backend/
+│   ├── main.py
+│   ├── gateway.ts
+│   ├── import.py
+│   ├── games.json
+│   └── requirements.txt
+│
+├── public/
+│   ├── g/
+│   ├── banner.webp
+│   └── city.jpg
+│
+├── src/
+│   ├── api/
+│   ├── components/
+│   ├── hooks/
+│   ├── screens/
+│   ├── store/
+│   ├── types/
+│   └── ...
+│
+├── tests/
+├── .env.example
+├── .gitignore
+├── drizzle.config.ts
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
 ```
 
-Настройте `.env` (не публикуйте его). Если файл уже есть, дополните его недостающими переменными, не перезаписывая настройки PostgreSQL.
+## ⚙️ Требования
+
+Перед запуском установите:
+
+- [Node.js](https://nodejs.org/) — актуальная LTS-версия.
+- [Python 3.13](https://www.python.org/downloads/).
+- [PostgreSQL](https://www.postgresql.org/download/).
+- npm (устанавливается вместе с Node.js).
+
+## 🚀 Установка и запуск
+
+### 1. Клонирование проекта
+
+```bash
+git clone https://github.com/verygoodata-sketch/gamehub-fullstack.git
+cd gamehub-fullstack
+```
+
+### 2. Установка зависимостей Frontend и Gateway
+
+```bash
+npm install
+```
+
+### 3. Настройка Python-окружения
+
+Windows PowerShell:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r backend\requirements.txt
+```
+
+### 4. Настройка переменных окружения
+
+Создайте файл `.env` на основе `.env.example`:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Заполните переменные:
 
 | Переменная | Назначение |
 |---|---|
-| DATABASE_URL | Строка подключения PostgreSQL, например `postgresql://user:password@127.0.0.1:5432/gamehub` |
-| JWT_SECRET | Случайный серверный ключ подписи токена |
-| BRIDGE_SECRET | Другой случайный ключ, общий только для FastAPI и шлюза |
-| DRIZZLE_URL | `http://127.0.0.1:3001/api/internal` для самостоятельного режима |
-| VITE_API_URL | `http://127.0.0.1:8000/api` для Vite; если переменная не задана, Vite проксирует `/api` на FastAPI `127.0.0.1:8000` |
-| FRONTEND_ORIGINS | Через запятую без пробелов: `http://localhost:5173,http://127.0.0.1:5173` |
+| `DATABASE_URL` | Строка подключения к PostgreSQL |
+| `JWT_SECRET` | Секрет для JWT-токенов |
+| `BRIDGE_SECRET` | Секрет взаимодействия FastAPI и Gateway |
+| `DRIZZLE_URL` | Адрес внутреннего API Gateway |
+| `FRONTEND_ORIGINS` | Разрешённые адреса Frontend |
+| `VITE_API_URL` | Адрес Backend API |
 
-Для **каждого** ключа отдельно выполните `python3 -c 'import secrets; print(secrets.token_hex(32))'` и скопируйте результат в `.env`. Не помещайте секреты в переменные с префиксами VITE_ и NEXT_PUBLIC_.
+Для `JWT_SECRET` и `BRIDGE_SECRET` используйте разные случайные секреты длиной не менее 32 символов.
 
-Примените схему, явно указав TypeScript-конфигурацию, читающую `.env`:
+**Важно:** не публикуйте `.env` и не передавайте реальные пароли или секреты в GitHub.
 
-```sh
-npx drizzle-kit push --config=drizzle.config.ts
+### 5. Настройка PostgreSQL
+
+Создайте базу данных `gamehub` в PostgreSQL.
+
+Убедитесь, что параметры подключения в `DATABASE_URL` соответствуют вашей конфигурации PostgreSQL.
+
+Пример:
+
+```env
+DATABASE_URL=postgresql://user:password@127.0.0.1:5432/gamehub
 ```
 
-### Режим 1. Самостоятельный запуск курса
+### 6. Создание таблиц базы данных
 
-В трёх отдельных терминалах из корня проекта:
+Из корневой папки проекта выполните:
 
-```sh
-# 1. Только локальный доступ к БД
-node --import tsx backend/gateway.ts
+```bash
+npx drizzle-kit push
 ```
-```sh
-# 2. FastAPI (dotenv читает корневой .env)
-PYTHONPATH=.python python3 -m uvicorn backend.main:app --port 8000
+
+Drizzle ORM применит схему базы данных.
+
+## ▶️ Запуск проекта
+
+Для локальной разработки необходимо запустить три процесса в отдельных терминалах.
+
+**Терминал №1 — Backend (FastAPI):**
+
+Из корневой папки проекта:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
 ```
-```sh
-# 3. React + Vite
+
+Backend будет доступен по адресу:
+
+`http://127.0.0.1:8000`
+
+Документация API:
+
+`http://127.0.0.1:8000/docs`
+
+**Терминал №2 — Database Gateway:**
+
+```powershell
+npx.cmd tsx backend/gateway.ts
+```
+
+Gateway работает на:
+
+`http://127.0.0.1:3001`
+
+**Терминал №3 — Frontend:**
+
+```bash
 npm run dev
 ```
 
-Откройте http://localhost:5173. Документация Swagger UI: http://127.0.0.1:8000/docs . Остановите процессы через Ctrl+C. `npm run build` собирает статику Vite в `dist`; на хостинге настройте fallback на `index.html` для вложенных адресов. Для нового домена укажите корректные CORS origins и VITE_API_URL до сборки.
+Откройте в браузере:
 
-### Режим 2. Оболочка предпросмотра
+`http://localhost:5173`
 
-Этот режим запускается отдельно от основного Vite-режима командами `npm run dev:preview`, `npm run build:preview` и `npm run start:preview`. Команда `npm run dev` всегда относится к Vite, как требуется учебным заданием.
+## 🧪 Проверка проекта
 
-Остановите процессы режима 1, освободите порты 3000 и 8000. После установки зависимостей, настройки ключей и применения схемы запустите `npm run dev:preview`. Откройте http://localhost:3000. Первый запрос к игровому API запускает Uvicorn автоматически с адресом шлюза текущего сервера. Для production-сборки оболочки используйте `npm run build:preview`, затем `npm run start:preview`. Не смешивайте режимы на одном порту FastAPI. Этот вариант рассчитан на постоянный Node-процесс с доступным `python3`, не на serverless.
+Проверка типов TypeScript:
 
-## Структура
-
-- `src/main.tsx`, `src/App.tsx` — точка входа Vite и маршруты. `src/app` — адаптер предпросмотра и healthcheck.
-- `src/screens` — главная, каталог, игра, вход/регистрация, профиль и избранное. `src/components` — Header, Hero, Cards, Like, Loading и Failure. Стили лежат рядом с компонентами.
-- `src/api/{client,auth,games,users}.ts` — единый Axios-клиент, перехватчики и методы; `src/types` — типы; `src/hooks/useData.ts` — loading/error/success и повтор запроса.
-- `src/store` — Zustand: сессия и независимое избранное. Источник истины для избранного — сервер, не localStorage.
-- `backend/main.py` — Pydantic, FastAPI, CORS и JWT; `backend/gateway.ts`, `src/db` — шлюз и схемы Drizzle.
-- `backend/games.json` — исходные записи для первичного наполнения БД; `public/g` — локальные WebP. Из-за размера изображения не включаются в исходный архив: восстановите их командой `python3 backend/import.py` (нужны доступ к Steam Store, `curl` и ImageMagick). Скрипт создаёт `public/g`, загружает обложки/баннеры/скриншоты, а также `public/banner.webp` и `public/city.jpg`.
-
-## Страницы и сессия
-
-Публичны `/`, `/games`, `/games/:id`, `/login`, `/register`. Прочие неизвестные адреса показывают страницу 404 внутри SPA. `PrivateRoute` перенаправляет с `/profile` и `/favorites` на `/login`, запоминает адрес и возвращает после успешного входа или регистрации. Клавиша `/` переводит фокус в поиск. Слайды меняются стрелками, индикаторами и свайпом.
-
-Access-токен живёт 4 часа, хранится в sessionStorage текущей вкладки и передаётся как `Authorization: Bearer …`. При перезагрузке клиент запрашивает профиль и избранное. При 401 сессия очищается. Refresh-токена нет. Выход очищает локальную сессию и Zustand, но не отзывает уже выданный JWT на сервере. Не вводите реальные пароли в учебном окружении. Для публичного развёртывания нужны HTTPS, ограничение частоты запросов и защита от XSS; sessionStorage доступен скриптам страницы. Шлюз не предназначен для открытого доступа.
-
-## API
-
-Все пути относительно `/api`. Ответы JSON. Ввод — `Content-Type: application/json`. Внутренний идентификатор пользователя для защищённых операций извлекается из JWT, а не из запроса клиента.
-
-| Метод и путь | Данные | Ответ |
-|---|---|---|
-| POST /register | name (2–32), email, password (8–128) | 201: `{user,token}` |
-| POST /login | email, password | `{user,token}` |
-| GET /me | Bearer | `{id,name,email}` |
-| GET /games | q, genre, sort: popular/rating/name/recent | массив Game |
-| GET /games/{id} | ID игры | Game |
-| GET /favorites | Bearer | массив ID |
-| POST /favorites | Bearer, `{ "game": 1091500 }` | обновлённый массив ID |
-| DELETE /favorites/{id} | Bearer | оставшиеся ID |
-| DELETE /favorites | Bearer | `[]` |
-
-```sh
-BASE=http://127.0.0.1:8000/api
-curl -G "$BASE/games" --data-urlencode 'genre=RPG' --data-urlencode 'sort=rating'
-curl "$BASE/games/1091500"
-curl -X POST "$BASE/register" -H 'Content-Type: application/json' -d '{"name":"Игрок","email":"player@example.org","password":"Example-Only-321"}'
-# Вставьте значение token из ответа без кавычек
-read -r TOKEN
-curl "$BASE/me" -H "Authorization: Bearer $TOKEN"
-curl -X POST "$BASE/favorites" -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"game":1091500}'
-curl "$BASE/favorites" -H "Authorization: Bearer $TOKEN"
-```
-
-Ошибки: 401 — вход или токен недействителен; 404 — игра не найдена; 409 — адрес занят; 422 — ошибка валидации; 503 — сервис недоступен. В БД `users.email` уникален; `favorites` содержит внешний ключ на `users` и `games` с составным первичным ключом. Игры заполняются при первом запросе с пропуском существующих ID. Изменения исходного JSON не перезаписывают имеющиеся записи.
-
-## Контент и границы проекта
-
-16 игр, 48 скриншотов. Даты относятся к Steam. Источник обложек, скриншотов и части описаний — Steam Store и CDN Steam; страница каждой игры: `https://store.steampowered.com/app/{id}/`. Права на материалы принадлежат их владельцам. `backend/import.py` — загрузка исходных материалов через curl и ImageMagick в `backend/raw.json` и `public/`; запустите её перед первым просмотром, если изображения отсутствуют. Итоговый набор локализован и дополнен редакционными жанрами, мини-обзорами и оценками GameHub, а не пользовательскими голосами. Популярность задаётся порядком подборки, «Недавно добавленные» — обратным порядком импорта. Нет фоновой синхронизации с магазином, пользовательских комментариев или оплаты. Главный баннер — композиция официального арта и созданной для проекта городской панорамы. Для коммерческой публикации проверьте лицензии.
-
-## Проверка
-
-```sh
+```bash
 npm run typecheck
-npm run build
-npm run build:preview
-npx playwright install chromium --only-shell
-# При запущенном самостоятельном режиме, в отдельном терминале:
-TEST_URL=http://localhost:5173 node tests/portal.mjs
-# Либо для работающей оболочки на 3000:
-node tests/portal.mjs
 ```
 
-На Linux могут понадобиться системные библиотеки Chromium (`npx playwright install-deps chromium`). Тест проверяет основные переходы, охрану маршрутов, регистрацию, поиск, избранное, восстановление, выход, вход, 404 и горизонтальное переполнение на шести ширинах. Он создаёт отдельного пользователя с уникальным адресом; запускайте на тестовой БД.
+Проверка сборки Frontend:
+
+```bash
+npm run build
+```
+
+Проверка кода:
+
+```bash
+npm run lint
+```
+
+## 🔒 Безопасность
+
+В проекте предусмотрены:
+
+- JWT-аутентификация.
+- Хеширование паролей.
+- Проверка входных данных через Pydantic.
+- Защищённые маршруты для авторизованных пользователей.
+- Проверка секретного ключа при взаимодействии Backend и Gateway.
+- Ограничение доступа к конфиденциальным настройкам через переменные окружения.
+
+Не добавляйте `.env`, пароли, токены и другие секретные данные в публичный репозиторий.
+
+## 📌 Репозиторий
+
+GitHub: https://github.com/verygoodata-sketch/gamehub-fullstack
+
+---
+
+**GameHub** — учебный Fullstack-проект, объединяющий современный frontend, Python API и реляционную базу данных.
